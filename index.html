@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Subhan | Shopify & WordPress Developer in Lahore</title>
+  <title>Muhammad Subhan | WordPress & Shopify Developer in Lahore</title>
   <meta name="description" content="Muhammad Subhan builds and fixes Shopify and WordPress stores that load fast and work on every screen. Project Lead at Softogix International, Lahore. Open to freelance projects and remote roles." />
-  <meta property="og:title" content="Muhammad Subhan | Shopify & WordPress Developer" />
+  <meta property="og:title" content="Muhammad Subhan | WordPress & Shopify Developer" />
   <meta property="og:description" content="Shopify and WordPress stores for signage, packaging, fashion and recovery brands in the US, Australia and Dubai." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0F1624" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='14' fill='%230F1624' stroke='%23FFB547' stroke-width='4'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' text-anchor='middle' fill='%23FFB547'%3EMS%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%234f46e5'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='24' text-anchor='middle' fill='white'%3EMS%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
 
   <!-- Hide the hero until the intro animation starts (skipped for reduced motion; auto-reveals after 3s if scripts fail) -->
@@ -40,27 +40,54 @@
   </script>
 </head>
 <body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  </svg>
+
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
 
   <!-- ======================= HEADER ======================= -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#top" class="brand" aria-label="Muhammad Subhan, back to top">
         <span class="brand-mark" aria-hidden="true">MS</span>
-        <span>Muhammad Subhan</span>
+        <span class="brand-text">
+          <span class="brand-name">Muhammad Subhan</span>
+          <span class="brand-role">WordPress &amp; Shopify Developer</span>
+        </span>
       </a>
+
+      <nav id="site-nav" class="nav" aria-label="Main">
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta">Hire me</a>
+      </nav>
 
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         <span class="sr-only">Menu</span>
       </button>
-
-      <nav id="site-nav" class="nav" aria-label="Main">
-        <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#services">Services</a>
-        <a href="#contact" class="btn btn-glow btn-sm">Hire me</a>
-      </nav>
     </div>
   </header>
 
@@ -70,34 +97,95 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>
-            <span class="line">I build Shopify and</span>
-            <span class="line">WordPress stores that</span>
-            <span class="line">load fast and sell.</span>
-          </h1>
-          <p class="hero-lede">
-            I'm <strong>Muhammad Subhan</strong>, Project Lead at Softogix International in Lahore. For over four years I've built and fixed online stores for signage, packaging, fashion and recovery brands in the US, Australia and Dubai.
+          <p class="eyebrow hero-in">Hello, I'm</p>
+          <h1 class="hero-name hero-in">Muhammad <span class="grad">Subhan</span></h1>
+          <p class="hero-role hero-in">WordPress &amp; Shopify Developer</p>
+          <ul class="hero-tools hero-in" aria-label="Main tools">
+            <li>Shopify</li><li>WordPress</li><li>WooCommerce</li><li>Elementor</li><li>PHP &amp; Laravel</li>
+          </ul>
+          <p class="hero-lede hero-in">
+            Project Lead at Softogix International in Lahore. I build and fix online stores that load fast, work on every screen and make it easy for customers to buy, for brands in the US, Australia and Dubai.
           </p>
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-glow">See my work</a>
-            <a href="mailto:sch9638@gmail.com" class="btn btn-line">Email me</a>
+          <div class="hero-actions hero-in">
+            <a href="#contact" class="btn btn-primary">Let's work together <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a href="#work" class="btn btn-outline">View my work</a>
           </div>
-          <p class="hero-note"><span class="dot" aria-hidden="true"></span> Open to freelance projects and remote roles</p>
+
+          <dl class="stats hero-in">
+            <div><dt>Years experience</dt><dd><span data-count="4">4</span>+</dd></div>
+            <div><dt>Websites built</dt><dd><span data-count="125">125</span>+</dd></div>
+            <div><dt>Shopify stores</dt><dd><span data-count="25">25</span>+</dd></div>
+            <div><dt>PageSpeed, up from 54</dt><dd><span data-count="92" data-from="54">92</span></dd></div>
+          </dl>
         </div>
 
-        <div class="hero-stack" aria-hidden="true">
-          <figure class="hero-shot frame">
-            <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">packaging.inc</span></div>
-            <img src="assets/projects/packaging-inc.webp" width="800" height="500" alt="" />
-          </figure>
-          <figure class="hero-shot frame">
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-ring"></div>
+          <figure class="hero-shot frame back">
             <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">baruni.co</span></div>
             <img src="assets/projects/baruni.webp" width="800" height="500" alt="" />
           </figure>
-          <figure class="hero-shot frame">
+          <figure class="hero-shot frame front">
             <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">voltsigns.au</span></div>
             <img src="assets/projects/voltsigns-au.webp" width="800" height="500" alt="" fetchpriority="high" />
           </figure>
+          <span class="badge b1"><svg><use href="#i-bag" /></svg>Shopify</span>
+          <span class="badge b2"><svg><use href="#i-globe" /></svg>WordPress</span>
+          <span class="badge b3"><svg><use href="#i-cart" /></svg>WooCommerce</span>
+          <span class="badge b4"><svg><use href="#i-layers" /></svg>Elementor</span>
+          <span class="badge b5"><svg><use href="#i-code" /></svg>PHP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SERVICES ======================= -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">What I do</p>
+            <h2 id="services-title" class="title">My Services</h2>
+          </div>
+          <p class="section-intro">I help businesses build, fix and speed up their Shopify and WordPress sites, with clear updates, realistic timelines and clean code your team can maintain.</p>
+        </div>
+
+        <div class="cards services">
+          <article class="card service">
+            <span class="icon-box"><svg><use href="#i-bag" /></svg></span>
+            <h3>Shopify Stores</h3>
+            <p>Theme customization, store design, and product and collection pages built with Liquid.</p>
+            <span class="card-num">01</span>
+          </article>
+          <article class="card service">
+            <span class="icon-box"><svg><use href="#i-globe" /></svg></span>
+            <h3>WordPress Websites</h3>
+            <p>Custom themes, Elementor layouts, landing pages, and PSD to HTML or WordPress builds.</p>
+            <span class="card-num">02</span>
+          </article>
+          <article class="card service">
+            <span class="icon-box"><svg><use href="#i-cart" /></svg></span>
+            <h3>WooCommerce</h3>
+            <p>Store setup, payment gateways and third-party integrations.</p>
+            <span class="card-num">03</span>
+          </article>
+          <article class="card service">
+            <span class="icon-box"><svg><use href="#i-zap" /></svg></span>
+            <h3>Speed Optimization</h3>
+            <p>Faster load times and better PageSpeed scores on Shopify and WordPress.</p>
+            <span class="card-num">04</span>
+          </article>
+          <article class="card service">
+            <span class="icon-box"><svg><use href="#i-wrench" /></svg></span>
+            <h3>Bug Fixing &amp; Maintenance</h3>
+            <p>Broken layouts, front-end issues, updates and product uploads.</p>
+            <span class="card-num">05</span>
+          </article>
+          <article class="card service">
+            <span class="icon-box"><svg><use href="#i-layout" /></svg></span>
+            <h3>Website Redesigns</h3>
+            <p>Modernizing older sites without losing what already works.</p>
+            <span class="card-num">06</span>
+          </article>
         </div>
       </div>
     </section>
@@ -105,10 +193,10 @@
     <!-- ======================= WORK ======================= -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head split">
           <div>
-            <h2 id="work-title" class="title">Stores I've built</h2>
-            <p class="section-intro">Live sites for brands in the US, Australia and Dubai. Each one opens in a new tab.</p>
+            <p class="eyebrow">Featured work</p>
+            <h2 id="work-title" class="title">Stores I've Built</h2>
           </div>
           <div class="filters" role="group" aria-label="Filter projects by platform">
             <button class="filter" type="button" data-filter="all" aria-pressed="true">All <span>6</span></button>
@@ -117,139 +205,150 @@
           </div>
         </div>
 
-        <div class="work-grid">
-          <article class="work-item" data-platform="shopify">
-            <a class="work-link" href="https://voltsigns.com/" target="_blank" rel="noopener">
-              <div class="frame">
-                <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">voltsigns.com</span></div>
+        <div class="cards work-grid">
+          <article class="card project" data-platform="shopify">
+            <a class="project-link" href="https://voltsigns.com/" target="_blank" rel="noopener">
+              <div class="project-img">
                 <img src="assets/projects/voltsigns-us.webp" width="800" height="500" loading="lazy" alt="Homepage of Volt Signs, a US store for custom business signs" />
-              </div>
-              <div class="work-meta">
-                <h3>Volt Signs (US)</h3>
                 <span class="tag tag-shopify">Shopify</span>
               </div>
-              <p class="work-desc">Store for a US signage brand selling 3D letter, LED neon, light box and storefront signs.</p>
-              <span class="work-visit">Visit voltsigns.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <div class="project-body">
+                <div>
+                  <h3>Volt Signs (US)</h3>
+                  <p>Store for a US signage brand selling 3D letter, LED neon, light box and storefront signs.</p>
+                  <span class="project-url">voltsigns.com</span>
+                </div>
+                <span class="arrow-btn" aria-hidden="true"><svg><use href="#i-arrow-up" /></svg></span>
+              </div>
             </a>
           </article>
 
-          <article class="work-item" data-platform="shopify">
-            <a class="work-link" href="https://voltsigns.au/" target="_blank" rel="noopener">
-              <div class="frame">
-                <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">voltsigns.au</span></div>
+          <article class="card project" data-platform="shopify">
+            <a class="project-link" href="https://voltsigns.au/" target="_blank" rel="noopener">
+              <div class="project-img">
                 <img src="assets/projects/voltsigns-au.webp" width="800" height="500" loading="lazy" alt="Homepage of Volt Signs Australia showing a custom pink LED neon sign" />
-              </div>
-              <div class="work-meta">
-                <h3>Volt Signs Australia</h3>
                 <span class="tag tag-shopify">Shopify</span>
               </div>
-              <p class="work-desc">Store for an Australian brand selling custom LED neon signs and business signs.</p>
-              <span class="work-visit">Visit voltsigns.au <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <div class="project-body">
+                <div>
+                  <h3>Volt Signs Australia</h3>
+                  <p>Store for an Australian brand selling custom LED neon signs and business signs.</p>
+                  <span class="project-url">voltsigns.au</span>
+                </div>
+                <span class="arrow-btn" aria-hidden="true"><svg><use href="#i-arrow-up" /></svg></span>
+              </div>
             </a>
           </article>
 
-          <article class="work-item" data-platform="shopify">
-            <a class="work-link" href="https://starlitsign.com/" target="_blank" rel="noopener">
-              <div class="frame">
-                <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">starlitsign.com</span></div>
+          <article class="card project" data-platform="shopify">
+            <a class="project-link" href="https://starlitsign.com/" target="_blank" rel="noopener">
+              <div class="project-img">
                 <img src="assets/projects/starlit-sign.webp" width="800" height="500" loading="lazy" alt="Homepage of Starlit Sign with a glowing sign on a brick wall" />
-              </div>
-              <div class="work-meta">
-                <h3>Starlit Sign</h3>
                 <span class="tag tag-shopify">Shopify</span>
               </div>
-              <p class="work-desc">Store for a San Diego sign company selling storefront, LED backlit, channel letter and 3D logo signs across the US.</p>
-              <span class="work-visit">Visit starlitsign.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <div class="project-body">
+                <div>
+                  <h3>Starlit Sign</h3>
+                  <p>Store for a San Diego sign company selling storefront, LED backlit, channel letter and 3D logo signs.</p>
+                  <span class="project-url">starlitsign.com</span>
+                </div>
+                <span class="arrow-btn" aria-hidden="true"><svg><use href="#i-arrow-up" /></svg></span>
+              </div>
             </a>
           </article>
 
-          <article class="work-item" data-platform="shopify">
-            <a class="work-link" href="https://packaging.inc/" target="_blank" rel="noopener">
-              <div class="frame">
-                <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">packaging.inc</span></div>
+          <article class="card project" data-platform="shopify">
+            <a class="project-link" href="https://packaging.inc/" target="_blank" rel="noopener">
+              <div class="project-img">
                 <img src="assets/projects/packaging-inc.webp" width="800" height="500" loading="lazy" alt="Homepage of Packaging.inc, a custom box manufacturer" />
-              </div>
-              <div class="work-meta">
-                <h3>Packaging.inc</h3>
                 <span class="tag tag-shopify">Shopify</span>
               </div>
-              <p class="work-desc">Store for a US custom box and packaging manufacturer selling mailer, rigid, kraft and shipping boxes.</p>
-              <span class="work-visit">Visit packaging.inc <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <div class="project-body">
+                <div>
+                  <h3>Packaging.inc</h3>
+                  <p>Store for a US custom box manufacturer selling mailer, rigid, kraft and shipping boxes.</p>
+                  <span class="project-url">packaging.inc</span>
+                </div>
+                <span class="arrow-btn" aria-hidden="true"><svg><use href="#i-arrow-up" /></svg></span>
+              </div>
             </a>
           </article>
 
-          <article class="work-item" data-platform="shopify">
-            <a class="work-link" href="https://baruni.co/" target="_blank" rel="noopener">
-              <div class="frame">
-                <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">baruni.co</span></div>
+          <article class="card project" data-platform="shopify">
+            <a class="project-link" href="https://baruni.co/" target="_blank" rel="noopener">
+              <div class="project-img">
                 <img src="assets/projects/baruni.webp" width="800" height="500" loading="lazy" alt="Homepage of Baruni, a Dubai fashion label, showing an evening dress" />
-              </div>
-              <div class="work-meta">
-                <h3>Baruni</h3>
                 <span class="tag tag-shopify">Shopify</span>
               </div>
-              <p class="work-desc">Store for a Dubai occasionwear and resort-wear label that ships internationally.</p>
-              <span class="work-visit">Visit baruni.co <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <div class="project-body">
+                <div>
+                  <h3>Baruni</h3>
+                  <p>Store for a Dubai occasionwear and resort-wear label that ships internationally.</p>
+                  <span class="project-url">baruni.co</span>
+                </div>
+                <span class="arrow-btn" aria-hidden="true"><svg><use href="#i-arrow-up" /></svg></span>
+              </div>
             </a>
           </article>
 
-          <article class="work-item" data-platform="wordpress">
-            <a class="work-link" href="https://houseofzenla.com/" target="_blank" rel="noopener">
-              <div class="frame">
-                <div class="frame-bar"><span></span><span></span><span></span><span class="frame-url">houseofzenla.com</span></div>
+          <article class="card project" data-platform="wordpress">
+            <a class="project-link" href="https://houseofzenla.com/" target="_blank" rel="noopener">
+              <div class="project-img">
                 <img src="assets/projects/house-of-zen.webp" width="800" height="500" loading="lazy" alt="Homepage of House of Zen with an insurance check form" />
-              </div>
-              <div class="work-meta">
-                <h3>House of Zen</h3>
                 <span class="tag tag-wp">WordPress + Elementor</span>
               </div>
-              <p class="work-desc">Website for a luxury addiction treatment center in West Hills, Los Angeles.</p>
-              <span class="work-visit">Visit houseofzenla.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+              <div class="project-body">
+                <div>
+                  <h3>House of Zen</h3>
+                  <p>Website for a luxury addiction treatment center in West Hills, Los Angeles.</p>
+                  <span class="project-url">houseofzenla.com</span>
+                </div>
+                <span class="arrow-btn" aria-hidden="true"><svg><use href="#i-arrow-up" /></svg></span>
+              </div>
             </a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ======================= SPEED + FACTS ======================= -->
-    <section class="section section-alt" id="about" aria-labelledby="about-title">
+    <!-- ======================= ABOUT ======================= -->
+    <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap about-grid">
-        <div>
-          <h2 id="about-title" class="title">Speed is part of every build</h2>
-          <p class="section-intro">On a recent project I raised the site's PageSpeed score from 54 to 92, so pages load faster and visitors get a smoother experience.</p>
-
-          <div class="speed" role="img" aria-label="PageSpeed score raised from 54 to 92">
-            <div class="speed-top">
-              <span class="speed-num" data-from="54" data-to="92">92</span>
-              <span class="speed-label">PageSpeed score<br />up from 54</span>
-            </div>
-            <div class="speed-track"><div class="speed-fill"></div></div>
-            <div class="speed-scale" aria-hidden="true"><span>0</span><span>50</span><span>90</span><span>100</span></div>
-          </div>
+        <div class="about-copy">
+          <p class="eyebrow">About me</p>
+          <h2 id="about-title" class="title">Fast, Clean Stores <span class="grad">Built to Sell</span></h2>
+          <p>I'm Muhammad Subhan, a WordPress and Shopify developer from Lahore. I spent nearly four years at Digiware Solutions building websites and online stores for business and e-commerce clients, and I now lead the websites at Softogix International.</p>
+          <p>I've worked on projects in packaging, signage, fashion, hospitality, recovery services and e-commerce. I also take on freelance work.</p>
+          <ul class="about-facts">
+            <li><span>Education</span>BS Computer Science, NCBA&amp;E Lahore (2020 to 2024)</li>
+            <li><span>Languages</span>English (professional), Urdu (native)</li>
+            <li><span>Based in</span>Lahore, Pakistan. On-site, hybrid or remote</li>
+          </ul>
         </div>
 
-        <dl class="facts">
-          <div>
-            <dt>Experience</dt>
-            <dd>4+ years and 125+ websites, including 25+ Shopify stores and 100+ WordPress sites</dd>
+        <div class="card speed-card">
+          <p class="speed-label">PageSpeed score on a recent project</p>
+          <div class="speed-top">
+            <span class="speed-num" data-from="54" data-to="92">92</span>
+            <span class="speed-from">up from <strong>54</strong></span>
           </div>
-          <div>
-            <dt>Everyday tools</dt>
-            <dd>WordPress, Shopify (Liquid), WooCommerce, Elementor, PHP, Laravel, HTML, CSS and JavaScript</dd>
-          </div>
-          <div>
-            <dt>Education</dt>
-            <dd>BS Computer Science, National College of Business Administration &amp; Economics, Lahore (2020 to 2024)</dd>
-          </div>
-          <div>
-            <dt>Languages</dt>
-            <dd>English (professional) and Urdu (native)</dd>
-          </div>
-          <div>
-            <dt>Based in</dt>
-            <dd>Lahore, Pakistan. Available on-site, hybrid or remote.</dd>
-          </div>
-        </dl>
+          <div class="speed-track"><div class="speed-fill"></div></div>
+          <div class="speed-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+          <p class="speed-note">Pages load faster and visitors get a smoother experience.</p>
+        </div>
+
+        <div class="skills">
+          <p class="eyebrow">My skills</p>
+          <h3 class="skills-title">Tools I Work With</h3>
+          <ul class="skill-list">
+            <li><div class="skill-row"><span>WordPress</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" style="--w: 95%"></div></div></li>
+            <li><div class="skill-row"><span>Shopify / Liquid</span><span>95%</span></div><div class="skill-track"><div class="skill-fill" style="--w: 95%"></div></div></li>
+            <li><div class="skill-row"><span>HTML5</span><span>98%</span></div><div class="skill-track"><div class="skill-fill" style="--w: 98%"></div></div></li>
+            <li><div class="skill-row"><span>CSS3</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" style="--w: 90%"></div></div></li>
+            <li><div class="skill-row"><span>JavaScript</span><span>88%</span></div><div class="skill-track"><div class="skill-fill" style="--w: 88%"></div></div></li>
+            <li><div class="skill-row"><span>PHP &amp; Laravel</span><span>78%</span></div><div class="skill-track"><div class="skill-fill" style="--w: 78%"></div></div></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -258,121 +357,93 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <h2 id="experience-title" class="title">Where I've worked</h2>
-            <p class="section-intro">From building client stores at an agency to leading a company's websites.</p>
+            <p class="eyebrow">My journey</p>
+            <h2 id="experience-title" class="title">Work Experience</h2>
           </div>
         </div>
 
         <div class="timeline">
           <div class="timeline-track" aria-hidden="true"><span class="timeline-progress"></span></div>
           <ol class="roles">
-
-          <li class="role">
-            <p class="role-dates">Mar 2026 to present</p>
-            <h3>Project Lead</h3>
-            <p class="role-org">Softogix International</p>
-            <p class="role-summary">I lead the development and management of the company's websites in the packaging and signage industries for the US market.</p>
-            <ul>
-              <li>Plan, build and maintain the websites from requirements to launch</li>
-              <li>Set priorities and timelines for updates, new pages and fixes</li>
-              <li>Develop landing pages, product pages, collections and store sections</li>
-              <li>Keep every site fast, mobile-friendly and up to date</li>
-              <li>Fix front-end bugs and handle content and product updates</li>
-            </ul>
-          </li>
-
-          <li class="role">
-            <p class="role-dates">Jun 2022 to Apr 2026</p>
-            <h3>WordPress Developer</h3>
-            <p class="role-org">Digiware Solutions, Lahore</p>
-            <p class="role-summary">Built, customized and optimized WordPress and Shopify websites for business and e-commerce clients.</p>
-            <ul>
-              <li>Developed responsive WordPress and Shopify websites</li>
-              <li>Customized WordPress themes, Shopify themes and Elementor layouts</li>
-              <li>Set up WooCommerce stores, payment gateways and third-party integrations</li>
-              <li>Improved site speed, responsiveness and overall user experience</li>
-              <li>Handled updates, content changes, product uploads and bug fixes</li>
-            </ul>
-          </li>
-
-          <li class="role">
-            <p class="role-dates">Jan 2024 to Apr 2026</p>
-            <h3>Junior PHP Developer</h3>
-            <p class="role-org">Digiware Solutions, Lahore</p>
-            <p class="role-summary">Fixed bugs in a point-of-sale system built on Laravel.</p>
-            <ul>
-              <li>Found and fixed bugs in the Laravel POS application</li>
-              <li>Troubleshot PHP code and database queries</li>
-              <li>Kept POS features working smoothly for day-to-day use</li>
-            </ul>
-          </li>
+            <li class="role">
+              <span class="role-dot" aria-hidden="true"></span>
+              <p class="role-dates">Jun 2022 to Apr 2026</p>
+              <h3>WordPress Developer</h3>
+              <p class="role-org">Digiware Solutions, Lahore</p>
+              <p class="role-summary">Built, customized and optimized WordPress and Shopify websites for business and e-commerce clients.</p>
+              <ul>
+                <li>Customized WordPress themes, Shopify themes and Elementor layouts</li>
+                <li>Set up WooCommerce stores, payment gateways and integrations</li>
+                <li>Improved site speed, responsiveness and user experience</li>
+              </ul>
+            </li>
+            <li class="role">
+              <span class="role-dot" aria-hidden="true"></span>
+              <p class="role-dates">Jan 2024 to Apr 2026</p>
+              <h3>Junior PHP Developer</h3>
+              <p class="role-org">Digiware Solutions, Lahore</p>
+              <p class="role-summary">Fixed bugs in a point-of-sale system built on Laravel.</p>
+              <ul>
+                <li>Found and fixed bugs in the Laravel POS application</li>
+                <li>Troubleshot PHP code and database queries</li>
+                <li>Kept POS features working for day-to-day use</li>
+              </ul>
+            </li>
+            <li class="role is-current">
+              <span class="role-dot" aria-hidden="true"></span>
+              <p class="role-dates">Mar 2026 to Present</p>
+              <h3>Project Lead</h3>
+              <p class="role-org">Softogix International</p>
+              <p class="role-summary">Lead the company's websites in the packaging and signage industries for the US market.</p>
+              <ul>
+                <li>Plan, build and maintain the websites from requirements to launch</li>
+                <li>Set priorities and timelines for updates, new pages and fixes</li>
+                <li>Keep every site fast, mobile-friendly and up to date</li>
+              </ul>
+            </li>
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- ======================= SERVICES ======================= -->
-    <section class="section section-alt" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <h2 id="services-title" class="title">What I can help with</h2>
-            <p class="section-intro">Clear updates, realistic timelines and clean code your team can maintain after launch.</p>
-          </div>
-        </div>
-
-        <div class="services">
-          <div class="service">
-            <h3>Shopify stores</h3>
-            <p>Theme customization, store design, and product and collection pages.</p>
-          </div>
-          <div class="service">
-            <h3>WordPress websites</h3>
-            <p>Custom themes, Elementor layouts, and landing and service pages.</p>
-          </div>
-          <div class="service">
-            <h3>WooCommerce</h3>
-            <p>Store setup, payment gateways and third-party integrations.</p>
-          </div>
-          <div class="service">
-            <h3>Speed optimization</h3>
-            <p>Faster load times and better PageSpeed scores.</p>
-          </div>
-          <div class="service">
-            <h3>Bug fixing and maintenance</h3>
-            <p>Broken layouts, front-end issues, updates and product uploads.</p>
-          </div>
-          <div class="service">
-            <h3>PSD to HTML or WordPress</h3>
-            <p>Responsive, pixel-accurate builds from your design files.</p>
-          </div>
-          <div class="service">
-            <h3>Website redesigns</h3>
-            <p>Modernizing older sites without losing what already works.</p>
-          </div>
-          <div class="service service-cta">
-            <h3>Not sure what you need?</h3>
-            <p><a href="#contact">Tell me about your site</a> and I'll suggest where to start.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ======================= CONTACT ======================= -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <h2 id="contact-title" class="contact-title">Have a website that's slow, broken or due for a redesign?</h2>
-        <p class="section-intro">Tell me what you need. I take on freelance projects and I'm open to remote roles.</p>
-
-        <div class="contact-email">
-          <a href="mailto:sch9638@gmail.com">sch9638@gmail.com</a>
-          <button type="button" class="copy-btn" data-copy="sch9638@gmail.com">Copy email</button>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Let's connect</p>
+          <h2 id="contact-title" class="title contact-title">Have a Project <span class="grad">in Mind?</span></h2>
+          <p class="section-intro">Have a website that's slow, broken or due for a redesign? Tell me what you need. I take on freelance projects and I'm open to remote roles.</p>
+          <div class="contact-actions">
+            <a href="mailto:sch9638@gmail.com" class="btn btn-primary">Email me <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            <a href="https://wa.me/923227835716" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+            <a href="https://www.linkedin.com/in/muhammad-subhan-dev/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn profile"><svg><use href="#i-linkedin" /></svg></a>
+            <a href="https://github.com/Muhammad-Subhan9638" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub profile"><svg><use href="#i-github" /></svg></a>
+          </div>
         </div>
 
-        <div class="contact-actions">
-          <a href="https://wa.me/923227835716" target="_blank" rel="noopener" class="btn btn-glow">WhatsApp +92 322 7835716</a>
-          <a href="https://www.linkedin.com/in/muhammad-subhan-dev/" target="_blank" rel="noopener" class="btn btn-line">LinkedIn</a>
-          <a href="https://github.com/Muhammad-Subhan9638" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+        <div class="card contact-card">
+          <div class="contact-row">
+            <span class="icon-box sm"><svg><use href="#i-mail" /></svg></span>
+            <div>
+              <span class="contact-label">Email</span>
+              <a href="mailto:sch9638@gmail.com">sch9638@gmail.com</a>
+            </div>
+            <button type="button" class="copy-btn" data-copy="sch9638@gmail.com" aria-label="Copy email address"><svg><use href="#i-copy" /></svg></button>
+          </div>
+          <div class="contact-row">
+            <span class="icon-box sm emerald"><svg><use href="#i-chat" /></svg></span>
+            <div>
+              <span class="contact-label">WhatsApp / Phone</span>
+              <a href="https://wa.me/923227835716" target="_blank" rel="noopener">+92 322 7835716</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="icon-box sm sky"><svg><use href="#i-pin" /></svg></span>
+            <div>
+              <span class="contact-label">Location</span>
+              <span>Lahore, Pakistan</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -380,8 +451,19 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>&copy; 2026 Muhammad Subhan, Lahore</span>
-      <a href="#top">Back to top</a>
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">MS</span>
+        <span class="brand-text">
+          <span class="brand-name">Muhammad Subhan</span>
+          <span class="brand-role">WordPress &amp; Shopify Developer</span>
+        </span>
+      </a>
+      <span class="copyright">&copy; 2026 Muhammad Subhan. All rights reserved.</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="https://www.linkedin.com/in/muhammad-subhan-dev/" target="_blank" rel="noopener">LinkedIn</a>
+      </nav>
     </div>
   </footer>
 
