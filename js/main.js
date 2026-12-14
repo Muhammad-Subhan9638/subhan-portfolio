@@ -1,289 +1,201 @@
 /**
- * Muhammad Subhan — WordPress & Shopify Developer Portfolio Controller
- * Real resume data integration
+ * Muhammad Subhan | Portfolio
+ * Plain UI behaviour + a small set of GSAP animations:
+ *   1. Hero headline switches on like a lit sign, then the project screenshots settle in
+ *   2. Project cards reveal once as you reach them; filters re-flow with GSAP Flip
+ *   3. PageSpeed meter counts from 54 to 92
+ *   4. Experience timeline fills as you scroll
+ * Everything works without GSAP, and motion is skipped for people who prefer reduced motion.
  */
+(function () {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', () => {
-  // 1. Typing effect for roles
-  initTypingEffect();
+  var root = document.documentElement;
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var hasGsap = typeof window.gsap !== 'undefined';
 
-  // 2. Project Filter & Modal
-  initProjectModals();
+  /* ---------- Header: solid background once the page scrolls ---------- */
+  var header = document.querySelector('.site-header');
+  function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 8); }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-  // 3. Contact Form & Toast
-  initContactForm();
+  /* ---------- Mobile menu ---------- */
+  var menuBtn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () { setMenu(false); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
+  });
 
-  // 4. Mobile Menu Toggle
-  initMobileMenu();
-});
+  /* ---------- Toast + copy email ---------- */
+  var toast = document.querySelector('.toast');
+  var toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-visible'); }, 2600);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () { showToast('Email copied'); },
+          function () { showToast('Copy failed. The email is ' + text); }
+        );
+      } else {
+        showToast('Copy failed. The email is ' + text);
+      }
+    });
+  });
 
-/* ==========================================================================
-   1. TYPING EFFECT
-   ========================================================================== */
-function initTypingEffect() {
-  const typedEl = document.getElementById('typed-text');
-  if (!typedEl) return;
+  /* ---------- Project filters ---------- */
+  var filters = document.querySelectorAll('.filter');
+  var items = Array.prototype.slice.call(document.querySelectorAll('.work-item'));
 
-  const roles = [
-    'WordPress Theme & Plugin Development',
-    'Shopify Storefronts & Third-Party APIs',
-    'Website Speed & Performance Optimization',
-    'Pixel-Perfect High-Converting Landing Pages',
-    'PHP Backend Scripting & Database Tuning'
-  ];
-
-  let roleIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let typingSpeed = 80;
-
-  function type() {
-    const currentRole = roles[roleIdx];
-
-    if (isDeleting) {
-      typedEl.textContent = currentRole.substring(0, charIdx - 1);
-      charIdx--;
-      typingSpeed = 40;
-    } else {
-      typedEl.textContent = currentRole.substring(0, charIdx + 1);
-      charIdx++;
-      typingSpeed = 70;
-    }
-
-    if (!isDeleting && charIdx === currentRole.length) {
-      typingSpeed = 2200;
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      roleIdx = (roleIdx + 1) % roles.length;
-      typingSpeed = 300;
-    }
-
-    setTimeout(type, typingSpeed);
+  function applyFilter(value) {
+    items.forEach(function (item) {
+      item.hidden = !(value === 'all' || item.dataset.platform === value);
+    });
   }
 
-  type();
-}
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      var value = btn.dataset.filter;
+      filters.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
 
-/* ==========================================================================
-   2. PROJECT DATA & MODAL SYSTEM (FROM CV WORK HISTORY)
-   ========================================================================== */
-const projectData = {
-  1: {
-    title: 'E-Commerce Shopify Store & API Automation',
-    category: 'Shopify // Custom Theme & APIs',
-    stats: 'Third-Party API Integration',
-    desc: 'Engineered custom Shopify storefronts with seamless third-party API integrations for automated inventory synchronization and order processing accuracy. Configured secure payment gateways complying with international data privacy standards.',
-    tech: ['Shopify', 'Liquid', 'JavaScript (ES6+)', 'REST APIs', 'Payment Gateways'],
-    features: [
-      'Automated real-time inventory and order processing API workflows',
-      'Developed custom Shopify plugins to enhance checkout transaction reliability',
-      'Configured secure multi-currency payment gateways',
-      'Optimized loading speeds to reduce bounce rates and increase customer retention'
-    ],
-    liveUrl: '#',
-    githubUrl: '#'
-  },
-  2: {
-    title: 'Custom WordPress Theme & Plugin Suite',
-    category: 'WordPress // Custom PHP Theme',
-    stats: 'Custom Themes & Plugins',
-    desc: 'Developed custom WordPress themes and bespoke plugins to improve website functionality and ensure a seamless, responsive user experience across all devices.',
-    tech: ['WordPress', 'PHP 8.x', 'MySQL', 'JavaScript', 'CSS3 / HTML5'],
-    features: [
-      '100% bespoke WordPress themes tailored to client brand requirements',
-      'Custom PHP plugins built for specific business logic and automation',
-      'Optimized database queries to ensure sub-second response times',
-      'Backend troubleshooting and operational uptime maintenance'
-    ],
-    liveUrl: '#',
-    githubUrl: '#'
-  },
-  3: {
-    title: 'High-Converting Lead Landing Pages',
-    category: 'Landing Pages // CRO',
-    stats: 'Pixel-Perfect UI',
-    desc: 'Designed and developed pixel-perfect, eye-catching landing pages built with HTML5, CSS3, and JavaScript, focused on driving high user engagement and lead generation.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Responsive Design', 'CRO Principles'],
-    features: [
-      'Pixel-perfect translation from design mockups into responsive code',
-      'Fast-loading assets and optimized script execution',
-      'Interactive form validation with frictionless conversion flows',
-      'Flawless cross-browser and mobile device compatibility'
-    ],
-    liveUrl: '#',
-    githubUrl: '#'
-  },
-  4: {
-    title: 'PHP Backend Scripts & Query Optimization',
-    category: 'PHP // Database Tuning',
-    stats: 'Fast Server Response',
-    desc: 'Developed and maintained robust PHP scripts to improve website navigation and service capabilities. Integrated third-party APIs and streamlined database queries within PHP applications to significantly reduce load times.',
-    tech: ['PHP', 'MySQL Query Tuning', 'REST APIs', 'Backend Debugging'],
-    features: [
-      'Optimized complex SQL queries reducing server overhead',
-      'Integrated external REST APIs to extend application functionality',
-      'Promptly resolved PHP code errors to maintain platform uptime',
-      'Collaborated with frontend teams for seamless data binding'
-    ],
-    liveUrl: '#',
-    githubUrl: '#'
+      if (hasGsap && window.Flip && !prefersReduced.matches) {
+        var state = Flip.getState(items);
+        applyFilter(value);
+        Flip.from(state, {
+          duration: 0.55,
+          ease: 'power2.inOut',
+          absolute: true,
+          onEnter: function (els) {
+            return gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'power2.out' });
+          },
+          onLeave: function (els) {
+            return gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.3 });
+          },
+          onComplete: function () { ScrollTrigger.refresh(); }
+        });
+      } else {
+        applyFilter(value);
+      }
+    });
+  });
+
+  /* ---------- GSAP motion ---------- */
+  if (!hasGsap) {
+    root.classList.remove('is-intro');
+    return;
   }
-};
 
-function initProjectModals() {
-  const modal = document.getElementById('project-modal');
-  const modalContent = document.getElementById('modal-body');
-  const closeModalBtn = document.getElementById('close-modal-btn');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  gsap.registerPlugin(ScrollTrigger, Flip);
+  var mm = gsap.matchMedia();
 
-  // Filter Buttons
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => {
-        b.classList.remove('bg-indigo-600', 'text-white');
-        b.classList.add('bg-white/5', 'text-gray-300');
-      });
-      btn.classList.remove('bg-white/5', 'text-gray-300');
-      btn.classList.add('bg-indigo-600', 'text-white');
+  mm.add('(prefers-reduced-motion: no-preference)', function () {
+    root.classList.add('has-motion');
 
-      const filter = btn.getAttribute('data-filter');
+    /* 1. Hero: the headline flickers on like a sign, then the rest settles in */
+    var hero = document.querySelector('.hero');
+    var h1 = hero.querySelector('h1');
+    var lines = h1.querySelectorAll('.line');
 
-      projectCards.forEach(card => {
-        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
+    gsap.set(h1, { '--lit': 0 });
+    gsap.set(hero, { '--spill': 0 });
+
+    // Drop the CSS hidden state first so .from() tweens read the real end values.
+    // They render their start state in this same tick, so nothing flashes.
+    root.classList.remove('is-intro');
+
+    var intro = gsap.timeline({ defaults: { ease: 'power3.out' }, delay: 0.15 });
+    intro
+      .from(lines, { opacity: 0, y: 22, duration: 0.8, stagger: 0.09 })
+      .to(h1, {
+        keyframes: [
+          { '--lit': 0.7, duration: 0.07 },
+          { '--lit': 0.1, duration: 0.06 },
+          { '--lit': 0.9, duration: 0.07 },
+          { '--lit': 0.35, duration: 0.05 },
+          { '--lit': 1, duration: 0.6, ease: 'power2.out' }
+        ]
+      }, '-=0.25')
+      .to(hero, { '--spill': 1, duration: 0.9, ease: 'power2.out' }, '<0.25')
+      .from(['.hero-lede', '.hero-actions', '.hero-note'], { opacity: 0, y: 14, duration: 0.7, stagger: 0.08 }, '<-0.2')
+      .from('.hero-shot', { opacity: 0, y: 60, rotation: 0, duration: 1, stagger: 0.12, ease: 'power3.out' }, '<0.1');
+
+    /* 2. Project cards: reveal once, in small groups */
+    gsap.set(items, { opacity: 0, y: 30 });
+    ScrollTrigger.batch(items, {
+      start: 'top 88%',
+      once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power2.out', overwrite: true });
+      }
+    });
+
+    /* 3. PageSpeed meter: 54 -> 92 */
+    var speed = document.querySelector('.speed');
+    if (speed) {
+      var num = speed.querySelector('.speed-num');
+      var fill = speed.querySelector('.speed-fill');
+      var from = Number(num.dataset.from);
+      var to = Number(num.dataset.to);
+      var counter = { value: from };
+      num.textContent = from;
+      gsap.set(fill, { width: from + '%' });
+
+      ScrollTrigger.create({
+        trigger: speed,
+        start: 'top 80%',
+        once: true,
+        onEnter: function () {
+          gsap.to(counter, {
+            value: to,
+            duration: 1.8,
+            ease: 'power2.out',
+            onUpdate: function () { num.textContent = Math.round(counter.value); }
+          });
+          gsap.to(fill, { width: to + '%', duration: 1.8, ease: 'power2.out' });
         }
       });
-    });
-  });
-
-  // Modal Open
-  window.openProjectModal = function(id) {
-    const data = projectData[id];
-    if (!data || !modal || !modalContent) return;
-
-    modalContent.innerHTML = `
-      <div class="border-b border-white/10 pb-4 mb-4">
-        <div class="flex items-center justify-between mb-2">
-          <span class="badge-pill">${data.category}</span>
-          <span class="text-xs font-mono text-emerald-400 font-semibold">${data.stats}</span>
-        </div>
-        <h2 class="text-2xl font-bold font-heading text-white">${data.title}</h2>
-      </div>
-
-      <p class="text-gray-300 mb-6 leading-relaxed text-sm md:text-base">${data.desc}</p>
-
-      <div class="mb-6">
-        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Key Highlights:</h4>
-        <ul class="space-y-2 text-sm text-gray-300">
-          ${data.features.map(f => `<li class="flex items-center gap-2"><span class="text-indigo-400">✓</span> ${f}</li>`).join('')}
-        </ul>
-      </div>
-
-      <div class="mb-6">
-        <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Technologies Used:</h4>
-        <div class="flex flex-wrap gap-2">
-          ${data.tech.map(t => `<span class="bg-white/5 border border-white/10 text-gray-300 px-3 py-1 text-xs rounded-lg font-mono">${t}</span>`).join('')}
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-3 pt-4 border-t border-white/10">
-        <a href="https://wa.me/923227835716" target="_blank" class="btn-whatsapp text-xs py-2 px-4">
-          <i class="fab fa-whatsapp mr-1.5"></i> Discuss Project with Subhan
-        </a>
-      </div>
-    `;
-
-    modal.classList.add('active');
-  };
-
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener('click', () => {
-      modal.classList.remove('active');
-    });
-  }
-
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.remove('active');
-    });
-  }
-}
-
-/* ==========================================================================
-   3. CONTACT FORM & TOAST
-   ========================================================================== */
-function initContactForm() {
-  const form = document.getElementById('contact-form');
-  if (!form) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-
-    const name = document.getElementById('contact-name').value;
-    const email = document.getElementById('contact-email').value;
-    const msg = document.getElementById('contact-msg').value;
-
-    if (!name || !email || !msg) {
-      showToast('Please fill out all required fields.', 'error');
-      return;
     }
 
-    showToast('Message sent! Subhan will reply to your email shortly.');
-    form.reset();
-  });
-}
-
-function showToast(message, type = 'info') {
-  const toast = document.createElement('div');
-  toast.className = `fixed bottom-6 right-6 z-50 px-5 py-3.5 rounded-xl border text-sm font-medium shadow-2xl flex items-center gap-3 backdrop-blur-xl transition-all duration-300 ${
-    type === 'error' 
-      ? 'bg-red-950/90 border-red-500/50 text-red-200' 
-      : 'bg-gray-900/95 border-indigo-500/40 text-white'
-  }`;
-  
-  toast.innerHTML = `
-    <span class="${type === 'error' ? 'text-red-400' : 'text-indigo-400'}">
-      <i class="fas ${type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i>
-    </span>
-    <span>${message}</span>
-  `;
-
-  document.body.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = '0';
-    toast.style.transform = 'translateY(10px)';
-    setTimeout(() => toast.remove(), 300);
-  }, 3500);
-}
-
-window.copyToClipboard = function(text, label) {
-  navigator.clipboard.writeText(text).then(() => {
-    showToast(`${label} copied to clipboard!`);
-  });
-};
-
-/* ==========================================================================
-   4. MOBILE MENU
-   ========================================================================== */
-function initMobileMenu() {
-  const toggle = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-
-  if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      menu.classList.toggle('hidden');
+    /* 4. Experience timeline fills with scroll; each role lights up as it's reached */
+    gsap.fromTo('.timeline-progress', { scaleY: 0 }, {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: '.timeline', start: 'top 65%', end: 'bottom 65%', scrub: 0.6 }
     });
-
-    const links = menu.querySelectorAll('a');
-    links.forEach(link => {
-      link.addEventListener('click', () => {
-        menu.classList.add('hidden');
+    document.querySelectorAll('.role').forEach(function (role) {
+      ScrollTrigger.create({
+        trigger: role,
+        start: 'top 65%',
+        onEnter: function () { role.classList.add('is-lit'); },
+        onLeaveBack: function () { role.classList.remove('is-lit'); }
       });
     });
-  }
-}
+
+    return function () {
+      root.classList.remove('has-motion');
+      document.querySelectorAll('.role').forEach(function (r) { r.classList.remove('is-lit'); });
+      var n = document.querySelector('.speed-num');
+      if (n) n.textContent = n.dataset.to;
+    };
+  });
+
+  mm.add('(prefers-reduced-motion: reduce)', function () {
+    root.classList.remove('is-intro');
+  });
+})();

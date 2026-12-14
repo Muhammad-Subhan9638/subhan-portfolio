@@ -1,29 +1,35 @@
-# 🚀 Muhammad Subhan — Ultra-Futuristic WordPress & Shopify Portfolio
+# Muhammad Subhan | Shopify & WordPress Developer
 
-A premium, high-tech, futuristic e-commerce developer portfolio custom tailored for **Muhammad Subhan** (Elite WordPress, WooCommerce & Shopify 2.0 Developer).
+Personal portfolio of Muhammad Subhan, Project Lead at Softogix International (Lahore). It shows the live Shopify and WordPress stores he has built, his work history and how to hire him.
 
----
+## What's on the page
 
-## ⚡ How to Open & Run
+- **Hero**: headline that switches on like a lit sign, with screenshots of real client stores
+- **Stores I've built**: Volt Signs (US), Volt Signs Australia, Starlit Sign, Packaging.inc, Baruni and House of Zen, each linking to the live site, with Shopify and WordPress filters
+- **Speed**: the 54 to 92 PageSpeed result, plus quick facts (experience, tools, education, languages)
+- **Experience**: Softogix International and Digiware Solutions
+- **Services** and **Contact** (email, WhatsApp, LinkedIn, GitHub)
 
-1. Direct **[`index.html`](file:///C:/Users/SOFTOGIX/.gemini/antigravity/scratch/futuristic-portfolio/index.html)** file ko kisi bhi web browser (Google Chrome, Microsoft Edge, Brave, Firefox) me open karein!
-2. Path: `C:\Users\SOFTOGIX\.gemini\antigravity\scratch\futuristic-portfolio\index.html`
+## Tech
 
----
+- Plain HTML, CSS and JavaScript, no build step
+- [GSAP 3](https://gsap.com) with ScrollTrigger and Flip, loaded from jsDelivr
+- Fonts: Bricolage Grotesque and Instrument Sans (Google Fonts)
+- Project screenshots are WebP files in `assets/projects/`
 
-## 🌟 Customized Features for Muhammad Subhan
+Animations are kept minimal and are skipped for visitors who turn on "reduce motion" in their system settings. The page still works if GSAP fails to load.
 
-- 🛍️ **Shopify 2.0 & Liquid Focus**: Custom theme development, AJAX Cart Drawers, Figma to Liquid conversion.
-- 🌐 **WordPress & WooCommerce Power**: Bespoke PHP theme development, ACF Pro, Elementor Pro, and speed optimization (95+ PageSpeed).
-- 🚀 **Futuristic Visual Aesthetic**: Glowing HUD panels, Cyberpunk neon glow (`#00f0ff` Cyan, `#ff0055` Neon Pink, `#00ff66` Emerald Green).
-- 💻 **Interactive CLI Store Terminal**: Commands: `help`, `about`, `shopify`, `wordpress`, `services`, `projects`, `skills`, `hire`, `matrix`, `clear`.
-- 🔊 **Built-in Sci-Fi Sound FX**: Web Audio API synthesized laser hovers & holographic click beeps.
-- 🎴 **3D Tilt E-Commerce Cards**: 3D interactive store cards with pop-up detailed modal viewer.
-- 📱 **100% Responsive & High-Converting**: Mobile-first layout designed to win high-ticket clients and store projects.
+## Run locally
 
----
+Open `index.html` in a browser, or serve the folder:
 
-## ✏️ Customization Details
+```bash
+python -m http.server 8000
+# then visit http://localhost:8000
+```
 
-- **Email / Phone / WhatsApp**: `index.html` ke `#contact` section me ja kar apna actual email aur WhatsApp number edit kar sakte hain.
-- **Freelance Profile Links**: `index.html` me Upwork, Fiverr, LinkedIn, aur GitHub ke profile links easily replace kar sakte hain.
+## Update a project
+
+1. Add a 800x500 screenshot to `assets/projects/` (WebP works best).
+2. Copy one `<article class="work-item">` block in `index.html`, then change the link, image, title, description and `data-platform` (`shopify` or `wordpress`).
+3. Update the counts on the filter buttons.
